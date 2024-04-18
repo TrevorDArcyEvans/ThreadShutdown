@@ -42,10 +42,8 @@ public sealed class Program : IDisposable
     Console.WriteLine("Disposed");
   }
 
-  private static void DoSomeWork(object? obj)
+  private static void DoSomeWork(CancellationToken token)
   {
-    var token = (CancellationToken) obj;
-
     while (true)
     {
       if (token.IsCancellationRequested)
