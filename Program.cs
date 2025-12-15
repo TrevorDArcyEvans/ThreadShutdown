@@ -42,7 +42,7 @@ public sealed class Program : IDisposable
     Console.WriteLine("Disposed");
   }
 
-  private static void DoSomeWork(CancellationToken token)
+  private void DoSomeWork(CancellationToken token)
   {
     while (true)
     {
@@ -58,7 +58,7 @@ public sealed class Program : IDisposable
       }
 
       // Simulate some work.
-      Thread.Sleep(1000);
+      Thread.Sleep(TimeSpan.FromSeconds(1));
       Console.WriteLine($"  work [{Thread.CurrentThread.ManagedThreadId}]...");
     }
   }
